@@ -4,7 +4,6 @@
     <!-- Build configuration -->
     <TargetFramework>net40</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <LangVersion>5</LangVersion>
     <UseWindowsForms>true</UseWindowsForms>
 
     <!--
