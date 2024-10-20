@@ -21,7 +21,10 @@
   <ItemGroup>
     <Reference Include="KeePass" HintPath="lib\KeePass.exe" Private="False" />
     <Reference Include="Mono.Posix" HintPath="lib\Mono.Posix.dll" />
-    <Reference Include="Newtonsoft.Json" HintPath="lib\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
   <ItemGroup>
