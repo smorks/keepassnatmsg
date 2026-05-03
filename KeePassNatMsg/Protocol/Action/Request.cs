@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 
 using Newtonsoft.Json;
@@ -16,14 +16,18 @@ namespace KeePassNatMsg.Protocol.Action
 
         public static Request ReadFromStream(Stream s)
         {
-            var reader = new JsonTextReader(new StreamReader(s));
-            return new Request((JObject)ReadFrom(reader));
+            using (var reader = new JsonTextReader(new StreamReader(s)))
+            {
+                return new Request((JObject)ReadFrom(reader));
+            }
         }
 
         public static Request FromString(string s)
         {
-            var rdr = new JsonTextReader(new StringReader(s));
-            return new Request((JObject)ReadFrom(rdr));
+            using (var rdr = new JsonTextReader(new StringReader(s)))
+            {
+                return new Request((JObject)ReadFrom(rdr));
+            }
         }
 
         public string ClientId

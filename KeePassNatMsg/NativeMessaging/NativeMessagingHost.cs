@@ -110,8 +110,12 @@ namespace KeePassNatMsg.NativeMessaging
 
         public Version GetLatestProxyVersion()
         {
-            var web = new WebClient();
-            var latestVersion = web.DownloadString(string.Format("{0}/raw/master/version.txt", GithubRepo));
+            string latestVersion;
+            using (var web = new WebClient())
+            {
+                latestVersion = web.DownloadString(string.Format("{0}/raw/master/version.txt", GithubRepo));
+            }
+
             Version lv;
             if (Version.TryParse(latestVersion, out lv))
             {
@@ -130,8 +134,10 @@ namespace KeePassNatMsg.NativeMessaging
 
                 if (newVersion)
                 {
-                    var web = new WebClient();
-                    web.DownloadFile(string.Format("{0}/releases/download/v{1}/{2}", GithubRepo, latestVersion, ProxyExecutable), ProxyExePath);
+                    using (var web = new WebClient())
+                    {
+                        web.DownloadFile(string.Format("{0}/releases/download/v{1}/{2}", GithubRepo, latestVersion, ProxyExecutable), ProxyExePath);
+                    }
                 }
 
                 return true;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -207,18 +207,19 @@ namespace KeePassNatMsg.Options
 
         private void btnInstallNativeMessaging_Click(object sender, EventArgs e)
         {
-            var bsf = new BrowserSelectForm(_host);
-
-            if (bsf.ShowDialog(this) == DialogResult.OK)
+            using (var bsf = new BrowserSelectForm(_host))
             {
-                var t = new Task(() =>
+                if (bsf.ShowDialog(this) == DialogResult.OK)
                 {
-                    _host.Install(bsf.SelectedBrowsers);
-                    _host.UpdateProxy();
-                    GetNativeMessagingStatus();
-                    Invoke(new Action(() => MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information)));
-                });
-                t.Start();
+                    var t = new Task(() =>
+                    {
+                        _host.Install(bsf.SelectedBrowsers);
+                        _host.UpdateProxy();
+                        GetNativeMessagingStatus();
+                        Invoke(new Action(() => MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+                    });
+                    t.Start();
+                }
             }
         }
 
@@ -245,12 +246,14 @@ namespace KeePassNatMsg.Options
             var nmiInstall = MessageBox.Show(this, "The native messaging host was not detected. It must be installed for KeePassNatMsg to work. Do you want to install it now?", "Native Messaging Host Not Detected", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (nmiInstall == DialogResult.Yes)
             {
-                var bsf = new BrowserSelectForm(_host);
-                if (bsf.ShowDialog(this) == DialogResult.OK)
+                using (var bsf = new BrowserSelectForm(_host))
                 {
-                    _host.Install(bsf.SelectedBrowsers);
-                    _host.UpdateProxy();
-                    MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (bsf.ShowDialog(this) == DialogResult.OK)
+                    {
+                        _host.Install(bsf.SelectedBrowsers);
+                        _host.UpdateProxy();
+                        MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
                 }
             }
         }

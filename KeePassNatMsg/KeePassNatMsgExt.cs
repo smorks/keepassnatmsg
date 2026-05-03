@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -262,7 +262,10 @@ namespace KeePassNatMsg
 
         void OnOptions_Click(object sender, EventArgs e)
         {
+#pragma warning disable CA2000
+            // Disposal is handled by the UIUtil.ShowDialogAndDestroy method
             var form = new OptionsForm(new ConfigOpt(HostInstance.CustomConfig));
+#pragma warning restore CA2000
             UIUtil.ShowDialogAndDestroy(form);
         }
 
@@ -351,8 +354,10 @@ namespace KeePassNatMsg
 
         private string Hash(byte[] data)
         {
-            var hashProvider = new SHA256CryptoServiceProvider();
-            return ByteToHexBitFiddle(hashProvider.ComputeHash(data));
+            using (var hashProvider = new SHA256CryptoServiceProvider())
+            {
+                return ByteToHexBitFiddle(hashProvider.ComputeHash(data));
+            }
         }
 
         internal string GetDbHashForMessage()
@@ -450,9 +455,13 @@ namespace KeePassNatMsg
         internal void SetEntryConfig(PwEntry e, EntryConfig c)
         {
             var serializer = NewJsonSerializer();
-            var writer = new StringWriter();
-            serializer.Serialize(writer, c);
-            e.CustomData.Set(SettingKey, writer.ToString());
+
+            using (var writer = new StringWriter())
+            {
+                serializer.Serialize(writer, c);
+                e.CustomData.Set(SettingKey, writer.ToString());
+            }
+
             e.Touch(true);
             UpdateUI(e.ParentGroup);
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Sockets;
@@ -106,20 +106,18 @@ namespace KeePassNatMsg.Protocol.Listener
 
                 while (_active && s.Connected && read)
                 {
-                    var srs = new SocketReadState
+                    using (var srs = new SocketReadState { Socket = s, Data = buffer })
                     {
-                        Socket = s,
-                        Data = buffer
-                    };
-                    var ar = s.BeginReceive(buffer, 0, buffer.Length, SocketFlags.None, SocketRead, srs);
-                    try
-                    {
-                        srs.WaitHandle.Wait(_cts.Token);
-                        read = srs.Active;
-                    }
-                    catch (OperationCanceledException)
-                    {
-                        read = false;
+                        var ar = s.BeginReceive(buffer, 0, buffer.Length, SocketFlags.None, SocketRead, srs);
+                        try
+                        {
+                            srs.WaitHandle.Wait(_cts.Token);
+                            read = srs.Active;
+                        }
+                        catch (OperationCanceledException)
+                        {
+                            read = false;
+                        }
                     }
                 }
             }
