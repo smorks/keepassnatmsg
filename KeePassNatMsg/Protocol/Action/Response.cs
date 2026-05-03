@@ -1,4 +1,5 @@
 ﻿using KeePassNatMsg.Protocol.Crypto;
+
 using Newtonsoft.Json.Linq;
 
 namespace KeePassNatMsg.Protocol.Action

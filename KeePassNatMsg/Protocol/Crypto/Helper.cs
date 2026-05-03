@@ -1,8 +1,9 @@
-﻿
-using KeePassNatMsg.Protocol.Action;
-using Newtonsoft.Json.Linq;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
+
+using KeePassNatMsg.Protocol.Action;
+
+using Newtonsoft.Json.Linq;
 
 namespace KeePassNatMsg.Protocol.Crypto
 {

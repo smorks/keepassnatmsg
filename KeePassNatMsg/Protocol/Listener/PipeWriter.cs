@@ -1,16 +1,17 @@
 ﻿using System.IO.Pipes;
+using System.Text;
 
 namespace KeePassNatMsg.Protocol.Listener
 {
     public class PipeWriter : IMessageWriter
     {
         private readonly NamedPipeServerStream _server;
-        private readonly System.Text.UTF8Encoding _utf8;
+        private readonly UTF8Encoding _utf8;
 
         public PipeWriter(NamedPipeServerStream server)
         {
             _server = server;
-            _utf8 = new System.Text.UTF8Encoding(false);
+            _utf8 = new UTF8Encoding(false);
         }
 
         public void Send(string msg)

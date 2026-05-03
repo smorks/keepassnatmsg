@@ -1,17 +1,22 @@
-﻿using KeePass.Plugins;
-using KeePass.UI;
-using KeePass.Util.Spr;
-using KeePassNatMsg.Protocol;
-using KeePassNatMsg.Protocol.Action;
-using KeePassLib;
-using KeePassLib.Collections;
-using Newtonsoft.Json.Linq;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
-using KeePassLib.Utility;
+
+using KeePass.Plugins;
+using KeePass.UI;
+using KeePass.Util.Spr;
+
+using KeePassLib;
+using KeePassLib.Collections;
 using KeePassLib.Delegates;
+using KeePassLib.Utility;
+
+using KeePassNatMsg.Protocol;
+using KeePassNatMsg.Protocol.Action;
+
+using Newtonsoft.Json.Linq;
 
 namespace KeePassNatMsg.Entry
 {
@@ -485,7 +490,7 @@ namespace KeePassNatMsg.Entry
                         var sfv = e.Strings.ReadSafe(sf.Key);
 
                         if (sf.Key.IndexOf("regex", StringComparison.OrdinalIgnoreCase) >= 0
-                            && System.Text.RegularExpressions.Regex.IsMatch(formHost, sfv))
+                            && Regex.IsMatch(formHost, sfv))
                         {
                             return true;
                         }

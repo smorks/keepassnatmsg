@@ -1,8 +1,10 @@
-﻿using Mono.Unix;
-using System;
+﻿using System;
 using System.Diagnostics;
+using System.IO;
 using System.Net.Sockets;
 using System.Threading;
+
+using Mono.Unix;
 
 namespace KeePassNatMsg.Protocol.Listener
 {
@@ -24,7 +26,7 @@ namespace KeePassNatMsg.Protocol.Listener
             var xdg = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR");
             if (!string.IsNullOrEmpty(xdg))
             {
-                path = System.IO.Path.Combine(xdg, SocketName);
+                path = Path.Combine(xdg, SocketName);
             }
             _uep = new UnixEndPoint(path);
             _cts = new CancellationTokenSource();
@@ -146,11 +148,11 @@ namespace KeePassNatMsg.Protocol.Listener
 
         private void DeleteSocketFile()
         {
-            if (System.IO.File.Exists(_uep.Filename))
+            if (File.Exists(_uep.Filename))
             {
                 try
                 {
-                    System.IO.File.Delete(_uep.Filename);
+                    File.Delete(_uep.Filename);
                 }
                 catch (Exception ex)
                 {

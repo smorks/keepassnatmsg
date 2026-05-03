@@ -1,4 +1,6 @@
-﻿using System.Windows.Forms;
+﻿using System;
+using System.Windows.Forms;
+
 using KeePassNatMsg.Utils;
 
 namespace KeePassNatMsg.NativeMessaging
@@ -28,7 +30,7 @@ namespace KeePassNatMsg.NativeMessaging
             }
         }
 
-        private void btnOk_Click(object sender, System.EventArgs e)
+        private void btnOk_Click(object sender, EventArgs e)
         {
             if (chkChrome.Checked || chkChromium.Checked || chkFirefox.Checked || chkVivaldi.Checked || chkMsEdge.Checked || chkThunderbird.Checked)
             {
@@ -41,7 +43,7 @@ namespace KeePassNatMsg.NativeMessaging
             }
         }
 
-        private void BrowserSelectForm_Load(object sender, System.EventArgs e)
+        private void BrowserSelectForm_Load(object sender, EventArgs e)
         {
             var statuses = _host.GetBrowserStatuses();
 

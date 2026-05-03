@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 
 namespace KeePassNatMsg.Protocol.Crypto
 {
@@ -21,7 +22,7 @@ namespace KeePassNatMsg.Protocol.Crypto
 
         public string ToBase64()
         {
-            var ms = new System.IO.MemoryStream();
+            var ms = new MemoryStream();
             ms.Write(PrivateKey, 0, PrivateKey.Length);
             ms.Write(PublicKey, 0, PublicKey.Length);
             return Convert.ToBase64String(ms.ToArray());

@@ -1,28 +1,36 @@
-﻿using KeePass;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Windows.Forms;
+
+using KeePass;
+using KeePass.Forms;
 using KeePass.Plugins;
 using KeePass.UI;
 using KeePass.Util.Spr;
+
 using KeePassLib;
 using KeePassLib.Collections;
 using KeePassLib.Cryptography;
 using KeePassLib.Cryptography.PasswordGenerator;
 using KeePassLib.Security;
 using KeePassLib.Utility;
+
 using KeePassNatMsg.Entry;
-using KeePassNatMsg.Options;
+using KeePassNatMsg.Properties;
 using KeePassNatMsg.Protocol;
 using KeePassNatMsg.Protocol.Action;
 using KeePassNatMsg.Protocol.Crypto;
 using KeePassNatMsg.Protocol.Listener;
+
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Security.Cryptography;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+
+using OptionsForm = KeePassNatMsg.Options.OptionsForm;
 
 namespace KeePassNatMsg
 {
@@ -176,7 +184,7 @@ namespace KeePassNatMsg
 
             var optionsMenu = new ToolStripMenuItem("KeePassNatMsg Options...");
             optionsMenu.Click += OnOptions_Click;
-            optionsMenu.Image = KeePassNatMsg.Properties.Resources.earth_lock;
+            optionsMenu.Image = Resources.earth_lock;
             //optionsMenu.Image = global::KeePass.Properties.Resources.B16x16_File_Close;
             HostInstance.MainWindow.ToolsMenu.DropDownItems.Add(optionsMenu);
 
@@ -216,7 +224,7 @@ namespace KeePassNatMsg
             return true;
         }
 
-        private void MainWindow_FileOpened(object sender, KeePass.Forms.FileOpenedEventArgs e)
+        private void MainWindow_FileOpened(object sender, FileOpenedEventArgs e)
         {
             if (_isLocked)
             {
@@ -230,9 +238,9 @@ namespace KeePassNatMsg
             PromptToMigrate(e.Database);
         }
 
-        private void MainWindow_FileClosingPre(object sender, KeePass.Forms.FileClosingEventArgs e)
+        private void MainWindow_FileClosingPre(object sender, FileClosingEventArgs e)
         {
-            if (e.Flags == KeePass.Forms.FileEventFlags.Locking)
+            if (e.Flags == FileEventFlags.Locking)
             {
                 _isLocked = true;
 
@@ -336,7 +344,7 @@ namespace KeePassNatMsg
             }
 
             // KeePassXC's method for generating the db hash
-            var utf8 = new System.Text.UTF8Encoding(false);
+            var utf8 = new UTF8Encoding(false);
             var data = utf8.GetBytes(db.RootGroup.Uuid.ToHexString().ToLower());
             return Hash(data).ToLower();
         }
@@ -682,17 +690,17 @@ namespace KeePassNatMsg
 
                 var file = Path.Combine(Path.GetTempPath(), string.Format("KeePassNatMsg-Migration-{0:yyyy-MM-dd-HH-mm-ss}.log", DateTime.Now));
 
-                File.WriteAllLines(file, lines, new System.Text.UTF8Encoding(false));
+                File.WriteAllLines(file, lines, new UTF8Encoding(false));
 
                 var title = dupeKeys.Count > 0 && dupeEntries.Count > 0 ? "Duplicate Keys/Entries Found" : dupeKeys.Count > 0 ? "Duplicate Keys Found" : "Duplicate Entries Found";
                 var result = MessageBox.Show("There were duplicates found. Please check the log file for more information:\r\n\r\n" + file + "\r\n\r\nDo you want to open the log file now?", title, MessageBoxButtons.YesNo);
 
                 if (result == DialogResult.Yes)
                 {
-                    var psi = new System.Diagnostics.ProcessStartInfo(file);
+                    var psi = new ProcessStartInfo(file);
                     psi.UseShellExecute = true;
                     psi.Verb = "open";
-                    System.Diagnostics.Process.Start(psi);
+                    Process.Start(psi);
                 }
             }
 

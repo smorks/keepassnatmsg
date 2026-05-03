@@ -1,9 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Text;
 using System.Windows.Forms;
+
+using KeePassNatMsg.Properties;
 
 namespace KeePassNatMsg.NativeMessaging
 {
@@ -54,7 +58,7 @@ namespace KeePassNatMsg.NativeMessaging
         protected NativeMessagingHost()
         {
             // enable TLS 1.2
-            System.Net.ServicePointManager.SecurityProtocol = (System.Net.SecurityProtocolType)3072;
+            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
         }
 
         public static NativeMessagingHost GetHost()
@@ -79,13 +83,13 @@ namespace KeePassNatMsg.NativeMessaging
                 case Browsers.Chrome:
                 case Browsers.Chromium:
                 case Browsers.Vivaldi:
-                    return Properties.Resources.chrome_json;
+                    return Resources.chrome_json;
                 case Browsers.Firefox:
-                    return Properties.Resources.firefox_json;
+                    return Resources.firefox_json;
                 case Browsers.Edge:
-                    return Properties.Resources.edge_json;
+                    return Resources.edge_json;
                 case Browsers.Thunderbird:
-                    return Properties.Resources.thunderbird_json;
+                    return Resources.thunderbird_json;
             }
             return null;
         }
@@ -94,7 +98,7 @@ namespace KeePassNatMsg.NativeMessaging
         {
             if (File.Exists(ProxyExePath))
             {
-                var fvi = System.Diagnostics.FileVersionInfo.GetVersionInfo(ProxyExePath);
+                var fvi = FileVersionInfo.GetVersionInfo(ProxyExePath);
                 Version exeVer;
                 if (Version.TryParse(fvi.FileVersion, out exeVer))
                 {
@@ -106,7 +110,7 @@ namespace KeePassNatMsg.NativeMessaging
 
         public Version GetLatestProxyVersion()
         {
-            var web = new System.Net.WebClient();
+            var web = new WebClient();
             var latestVersion = web.DownloadString(string.Format("{0}/raw/master/version.txt", GithubRepo));
             Version lv;
             if (Version.TryParse(latestVersion, out lv))
@@ -126,7 +130,7 @@ namespace KeePassNatMsg.NativeMessaging
 
                 if (newVersion)
                 {
-                    var web = new System.Net.WebClient();
+                    var web = new WebClient();
                     web.DownloadFile(string.Format("{0}/releases/download/v{1}/{2}", GithubRepo, latestVersion, ProxyExecutable), ProxyExePath);
                 }
 

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
 
+using Microsoft.Win32;
+
 namespace KeePassNatMsg.NativeMessaging
 {
     public class WindowsHost : NativeMessagingHost
@@ -34,7 +36,7 @@ namespace KeePassNatMsg.NativeMessaging
             {
                 if (b != Browsers.None && browsers.HasFlag(b))
                 {
-                    var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RegKeys[i]);
+                    var key = Registry.CurrentUser.CreateSubKey(RegKeys[i]);
                     if (key != null)
                     {
                         var nmhKey = key.CreateSubKey(string.Format("{0}\\{1}", NmhKey, GetExtKey(b)));
@@ -59,7 +61,7 @@ namespace KeePassNatMsg.NativeMessaging
                 if (b != Browsers.None)
                 {
                     var status = BrowserStatus.NotInstalled;
-                    var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RegKeys[i], false);
+                    var key = Registry.CurrentUser.OpenSubKey(RegKeys[i], false);
                     if (key != null)
                     {
                         status = BrowserStatus.Detected;
@@ -82,12 +84,12 @@ namespace KeePassNatMsg.NativeMessaging
             return statuses;
         }
 
-        private void CreateRegKeyAndFile(Browsers b, Microsoft.Win32.RegistryKey key)
+        private void CreateRegKeyAndFile(Browsers b, RegistryKey key)
         {
             try
             {
                 var jsonFile = Path.Combine(ProxyPath, string.Format("kpnm_{0}.json", b.ToString().ToLower()));
-                key.SetValue(string.Empty, jsonFile, Microsoft.Win32.RegistryValueKind.String);
+                key.SetValue(string.Empty, jsonFile, RegistryValueKind.String);
                 if (!Directory.Exists(ProxyPath))
                 {
                     Directory.CreateDirectory(ProxyPath);
