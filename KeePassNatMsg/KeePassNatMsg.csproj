@@ -16,6 +16,11 @@
     <Description>A plugin to expose a secure interface to your KeePass database</Description>
     <Company>Andy Brandt</Company>
     <Copyright>© Andy Brandt. All rights reserved.</Copyright>
+
+    <!-- .NET code quality -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>AllEnabledByDefault</AnalysisMode>
   </PropertyGroup>
 
   <ItemGroup>
