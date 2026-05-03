@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -57,8 +57,8 @@ namespace KeePassNatMsg.NativeMessaging
 
         protected NativeMessagingHost()
         {
-            // enable TLS 1.2
-            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
+            // Let the OS choose the TLS version to use
+            ServicePointManager.SecurityProtocol = SecurityProtocolTypeExtensions.SystemDefault;
         }
 
         public static NativeMessagingHost GetHost()
