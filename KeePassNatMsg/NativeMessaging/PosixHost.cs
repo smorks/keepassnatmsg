@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 
+using Mono.Unix.Native;
+
 namespace KeePassNatMsg.NativeMessaging
 {
     public abstract class PosixHost : NativeMessagingHost
@@ -67,11 +69,11 @@ namespace KeePassNatMsg.NativeMessaging
             var monoScript = Path.Combine(ProxyPath, "run-proxy.sh");
             File.WriteAllText(monoScript, string.Format(PosixScript, ProxyExecutable), _utf8);
 
-            Mono.Unix.Native.Stat st;
-            Mono.Unix.Native.Syscall.stat(monoScript, out st);
-            if (!st.st_mode.HasFlag(Mono.Unix.Native.FilePermissions.S_IXUSR))
+            Stat st;
+            Syscall.stat(monoScript, out st);
+            if (!st.st_mode.HasFlag(FilePermissions.S_IXUSR))
             {
-                Mono.Unix.Native.Syscall.chmod(monoScript, Mono.Unix.Native.FilePermissions.S_IXUSR | st.st_mode);
+                Syscall.chmod(monoScript, FilePermissions.S_IXUSR | st.st_mode);
             }
 
             var i = 0;

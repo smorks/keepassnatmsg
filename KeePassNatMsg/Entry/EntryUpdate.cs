@@ -1,12 +1,14 @@
-﻿using KeePass.Plugins;
+﻿using System;
+using System.Windows.Forms;
+
+using KeePass;
+using KeePass.Plugins;
 using KeePass.UI;
+
 using KeePassLib;
 using KeePassLib.Collections;
 using KeePassLib.Security;
 using KeePassLib.Utility;
-using System;
-using System.IO;
-using System.Windows.Forms;
 
 namespace KeePassNatMsg.Entry
 {
@@ -116,7 +118,7 @@ namespace KeePassNatMsg.Entry
 
         private void AutoSaveIfRequired(PwDatabase db)
         {
-            if (!KeePass.Program.Config.Application.AutoSaveAfterEntryEdit) return;
+            if (!Program.Config.Application.AutoSaveAfterEntryEdit) return;
             _host.MainWindow.Invoke(new MethodInvoker(() =>
             { //different thread access UI elements
                 KeePassNatMsgExt.HostInstance.MainWindow.SaveDatabase(db, null);

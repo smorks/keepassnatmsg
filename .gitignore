@@ -1,16 +1,32 @@
-*.swp
-*.suo
-obj
-bin
-create-plgx.bat
-/#portable/
-*.cer
-*.pvk
-*.csproj.user
-/KeePassHttp/KeePassHttp.dll
+# Windows
+[Dd]esktop.ini
+ehthumbs.db
+ehthumbs_vista.db
+[Tt]humbs.db
+
+# Backups
+*.bak
+
+# Logs
+*.log
+log/
+logs/
+
+# Temporary
+*~
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Build
+bin/
+lib/
+obj/
+
+# KeePass
+*.plgx
+
+# Visual Studio
+*.user
 .vs/
-/packages/
-/KeePassNatMsg/lib/KeePass.exe
-build/
-.idea/
-*.DotSettings.user

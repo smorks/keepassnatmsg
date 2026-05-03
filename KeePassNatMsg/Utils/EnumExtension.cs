@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.Globalization;
 
 namespace KeePassNatMsg.Utils
 {
@@ -16,7 +17,7 @@ namespace KeePassNatMsg.Utils
 
                 foreach (int val in values)
                 {
-                    if (val == e.ToInt32(System.Globalization.CultureInfo.InvariantCulture))
+                    if (val == e.ToInt32(CultureInfo.InvariantCulture))
                     {
                         var memInfo = type.GetMember(type.GetEnumName(val));
                         var descriptionAttributes = memInfo[0].GetCustomAttributes(typeof(DescriptionAttribute), false);

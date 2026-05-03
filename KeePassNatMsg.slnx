@@ -1,0 +1,6 @@
+<Solution xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="KeePassNatMsg/KeePassNatMsg.csproj" />
+</Solution>

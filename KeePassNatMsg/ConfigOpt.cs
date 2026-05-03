@@ -1,5 +1,6 @@
-﻿using KeePass.App.Configuration;
-using System.ComponentModel;
+﻿using System.ComponentModel;
+
+using KeePass.App.Configuration;
 
 namespace KeePassNatMsg
 {

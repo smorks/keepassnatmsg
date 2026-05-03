@@ -1,0 +1,61 @@
+{
+    // Files to hide in Explorer tree
+    "files.exclude": {
+        "**/.vs": true
+    },
+
+    // Important to disable for EditorConfig to apply correctly
+    // See: https://github.com/editorconfig/editorconfig-vscode/issues/153
+    "files.trimTrailingWhitespace": false,
+
+    // JSON code formatting
+    "json.format.keepLines": true,
+
+    // Markdown table of contents generation
+    "markdown.extension.toc.levels": "2..3",
+    "markdown.extension.toc.slugifyMode": "github",
+
+    // XML code formatting
+    "xml.format.maxLineWidth": 0,
+
+    // YAML code formatting
+    "yaml.format.singleQuote": true,
+
+    "[csharp]": {
+        "editor.rulers": [159]
+    },
+
+    "[github-actions-workflow]": {
+        "editor.rulers": [79],
+    },
+
+    "[json][jsonc]": {
+        "editor.rulers": [79],
+
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+
+    "[markdown]": {
+        "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+        "editor.formatOnSave": true,
+
+        "editor.codeActionsOnSave": {
+            "source.fixAll.markdownlint": "explicit"
+        },
+
+        // Trailing whitespace has special meaning
+        "files.trimTrailingWhitespace": false
+    },
+
+    "[xml]": {
+        "editor.rulers": [79],
+
+        "editor.defaultFormatter": "redhat.vscode-xml"
+    },
+
+    "[yaml]": {
+        "editor.rulers": [79],
+
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    }
+}

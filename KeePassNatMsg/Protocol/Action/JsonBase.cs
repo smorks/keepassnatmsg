@@ -1,4 +1,6 @@
-﻿using Newtonsoft.Json.Linq;
+﻿using System;
+
+using Newtonsoft.Json.Linq;
 
 namespace KeePassNatMsg.Protocol.Action
 {
@@ -14,7 +16,7 @@ namespace KeePassNatMsg.Protocol.Action
 
         public void AddBytes(string key, byte[] data)
         {
-            Add(key, System.Convert.ToBase64String(data));
+            Add(key, Convert.ToBase64String(data));
         }
 
         public string GetString(string key)
@@ -25,7 +27,7 @@ namespace KeePassNatMsg.Protocol.Action
 
         public byte[] GetBytes(string key)
         {
-            return System.Convert.FromBase64String(GetString(key));
+            return Convert.FromBase64String(GetString(key));
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Net;
 using System.Net.Sockets;
+using System.Text;
 using System.Threading;
 
 namespace KeePassNatMsg.Protocol.Listener
@@ -11,7 +12,7 @@ namespace KeePassNatMsg.Protocol.Listener
         private UdpClient _client;
         private IPEndPoint _ep;
         private volatile bool _active;
-        private readonly System.Text.UTF8Encoding _utf8 = new System.Text.UTF8Encoding(false);
+        private readonly UTF8Encoding _utf8 = new UTF8Encoding(false);
         private readonly int _port;
 
         public event EventHandler<UdpMessageReceivedEventArgs> MessageReceived;
@@ -81,7 +82,7 @@ namespace KeePassNatMsg.Protocol.Listener
             {
                 var ep = new IPEndPoint(IPAddress.Any, 0);
                 var data = _client.EndReceive(ar, ref ep);
-                var str = System.Text.Encoding.UTF8.GetString(data);
+                var str = Encoding.UTF8.GetString(data);
                 if (MessageReceived != null)
                     MessageReceived.Invoke(this, new UdpMessageReceivedEventArgs(ep, str));
             }

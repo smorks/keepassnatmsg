@@ -1,11 +1,16 @@
-﻿using KeePass.Plugins;
-using KeePassLib;
-using KeePassNatMsg.Entry;
-using KeePassNatMsg.Protocol.Action;
-using Newtonsoft.Json.Linq;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+
+using KeePass.Plugins;
+using KeePass.UI;
+
+using KeePassLib;
+
+using KeePassNatMsg.Entry;
+using KeePassNatMsg.Protocol.Action;
+
+using Newtonsoft.Json.Linq;
 
 namespace KeePassNatMsg.Protocol
 {
@@ -63,7 +68,7 @@ namespace KeePassNatMsg.Protocol
             lock (_unlockLock)
             {
                 var config = new ConfigOpt(_host.CustomConfig);
-                if (!_host.Database.IsOpen && config.UnlockDatabaseRequest && KeePass.UI.GlobalWindowManager.WindowCount == 0 && triggerUnlock)
+                if (!_host.Database.IsOpen && config.UnlockDatabaseRequest && GlobalWindowManager.WindowCount == 0 && triggerUnlock)
                 {
                     _host.MainWindow.Invoke(new System.Action(() => _host.MainWindow.OpenDatabase(_host.MainWindow.DocumentManager.ActiveDocument.LockedIoc, null, false)));
                 }

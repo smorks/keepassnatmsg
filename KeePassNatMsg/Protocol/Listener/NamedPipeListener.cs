@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Pipes;
+using System.Text;
 using System.Threading;
 
 namespace KeePassNatMsg.Protocol.Listener
@@ -129,7 +130,7 @@ namespace KeePassNatMsg.Protocol.Listener
         public PipeMessageReceivedEventArgs(IMessageWriter writer, byte[] data)
         {
             Writer = writer;
-            Message = System.Text.Encoding.UTF8.GetString(data);
+            Message = Encoding.UTF8.GetString(data);
         }
     }
 }

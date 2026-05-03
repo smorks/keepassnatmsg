@@ -1,11 +1,16 @@
-﻿using KeePassLib;
-using KeePassNatMsg.NativeMessaging;
-using KeePassNatMsg.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+
+using KeePass;
+
+using KeePassLib;
+
+using KeePassNatMsg.NativeMessaging;
+using KeePassNatMsg.Utils;
 
 namespace KeePassNatMsg.Options
 {
@@ -21,7 +26,7 @@ namespace KeePassNatMsg.Options
             {
                 try
                 {
-                    return System.Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString();
+                    return Assembly.GetExecutingAssembly().GetName().Version.ToString();
                 }
                 catch { }
 
@@ -134,9 +139,9 @@ namespace KeePassNatMsg.Options
 
         private void removePermissionsButton_Click(object sender, EventArgs e)
         {
-            if (KeePass.Program.MainForm.DocumentManager.ActiveDatabase.IsOpen)
+            if (Program.MainForm.DocumentManager.ActiveDatabase.IsOpen)
             {
-                PwDatabase db = KeePass.Program.MainForm.DocumentManager.ActiveDatabase;
+                PwDatabase db = Program.MainForm.DocumentManager.ActiveDatabase;
 
                 uint counter = 0;
                 var entries = db.RootGroup.GetEntries(true);
@@ -171,7 +176,7 @@ namespace KeePassNatMsg.Options
 
                 if (counter > 0)
                 {
-                    KeePass.Program.MainForm.UpdateUI(false, null, true, db.RootGroup, true, null, true);
+                    Program.MainForm.UpdateUI(false, null, true, db.RootGroup, true, null, true);
                     MessageBox.Show(
                         String.Format("Successfully removed permissions from {0} entr{1}.", counter.ToString(), counter == 1 ? "y" : "ies"),
                         String.Format("Removed permissions from {0} entr{1}", counter.ToString(), counter == 1 ? "y" : "ies"),
@@ -202,18 +207,19 @@ namespace KeePassNatMsg.Options
 
         private void btnInstallNativeMessaging_Click(object sender, EventArgs e)
         {
-            var bsf = new BrowserSelectForm(_host);
-
-            if (bsf.ShowDialog(this) == DialogResult.OK)
+            using (var bsf = new BrowserSelectForm(_host))
             {
-                var t = new Task(() =>
+                if (bsf.ShowDialog(this) == DialogResult.OK)
                 {
-                    _host.Install(bsf.SelectedBrowsers);
-                    _host.UpdateProxy();
-                    GetNativeMessagingStatus();
-                    Invoke(new Action(() => MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information)));
-                });
-                t.Start();
+                    var t = new Task(() =>
+                    {
+                        _host.Install(bsf.SelectedBrowsers);
+                        _host.UpdateProxy();
+                        GetNativeMessagingStatus();
+                        Invoke(new Action(() => MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information)));
+                    });
+                    t.Start();
+                }
             }
         }
 
@@ -240,12 +246,14 @@ namespace KeePassNatMsg.Options
             var nmiInstall = MessageBox.Show(this, "The native messaging host was not detected. It must be installed for KeePassNatMsg to work. Do you want to install it now?", "Native Messaging Host Not Detected", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (nmiInstall == DialogResult.Yes)
             {
-                var bsf = new BrowserSelectForm(_host);
-                if (bsf.ShowDialog(this) == DialogResult.OK)
+                using (var bsf = new BrowserSelectForm(_host))
                 {
-                    _host.Install(bsf.SelectedBrowsers);
-                    _host.UpdateProxy();
-                    MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    if (bsf.ShowDialog(this) == DialogResult.OK)
+                    {
+                        _host.Install(bsf.SelectedBrowsers);
+                        _host.UpdateProxy();
+                        MessageBox.Show(this, "The native messaging host installed completed successfully.", "Install Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
                 }
             }
         }
@@ -301,7 +309,7 @@ namespace KeePassNatMsg.Options
 
         private void InitDatabasesDropdown()
         {
-            foreach (var item in KeePass.Program.MainForm.DocumentManager.Documents)
+            foreach (var item in Program.MainForm.DocumentManager.Documents)
             {
                 if (!item.Database.IsOpen)
                     continue;
@@ -319,7 +327,7 @@ namespace KeePassNatMsg.Options
 
         private void LoadDatabaseKeys()
         {
-            LoadDatabaseKeys(KeePass.Program.MainForm.DocumentManager.ActiveDatabase);
+            LoadDatabaseKeys(Program.MainForm.DocumentManager.ActiveDatabase);
         }
 
         private void LoadDatabaseKeys(PwDatabase db)
@@ -352,7 +360,7 @@ namespace KeePassNatMsg.Options
 
         private void btnRemoveSelectedKeys_Click(object sender, EventArgs e)
         {
-            var db = KeePass.Program.MainForm.DocumentManager.ActiveDatabase;
+            var db = Program.MainForm.DocumentManager.ActiveDatabase;
 
             if (db.IsOpen)
             {
@@ -372,7 +380,7 @@ namespace KeePassNatMsg.Options
 
         private void btnRemoveAllKeys_Click(object sender, EventArgs e)
         {
-            var db = KeePass.Program.MainForm.DocumentManager.ActiveDatabase;
+            var db = Program.MainForm.DocumentManager.ActiveDatabase;
 
             if (db.IsOpen)
             {
@@ -401,7 +409,7 @@ namespace KeePassNatMsg.Options
 
                 LoadDatabaseKeys(db);
 
-                KeePass.Program.MainForm.UpdateUI(false, null, true, db.RootGroup, true, null, true);
+                Program.MainForm.UpdateUI(false, null, true, db.RootGroup, true, null, true);
                 MessageBox.Show(
                     string.Format("Successfully removed {0} encryption-key{1} from KeePassNatMsg Settings.", keys.Count, keys.Count == 1 ? "" : "s"),
                     string.Format("Removed {0} key{1} from database", keys.Count, keys.Count == 1 ? "" : "s"),
@@ -422,7 +430,7 @@ namespace KeePassNatMsg.Options
         private void btnCheckForLegacyConfig_Click(object sender, EventArgs e)
         {
             var ext = KeePassNatMsgExt.ExtInstance;
-            var db = KeePass.Program.MainForm.DocumentManager.ActiveDatabase;
+            var db = Program.MainForm.DocumentManager.ActiveDatabase;
 
             if (!db.IsOpen)
             {
@@ -448,7 +456,7 @@ namespace KeePassNatMsg.Options
         private bool MigrateSettings(bool quiet)
         {
             var ext = KeePassNatMsgExt.ExtInstance;
-            var db = KeePass.Program.MainForm.DocumentManager.ActiveDatabase;
+            var db = Program.MainForm.DocumentManager.ActiveDatabase;
 
             if (!db.IsOpen)
             {
