@@ -1,3 +1,31 @@
+# EditorConfig
+# https://editorconfig.org
+
+# Don't search any further up the directory tree
+root = true
+
+# Baseline
 [*]
-end_of_line = lf
+charset = utf-8
+indent_style = space
+indent_size = 4
 trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Visual Studio projects
+[*.*proj{,.user}]
+charset = unset
+indent_size = 2
+insert_final_newline = false
+
+# Visual Studio solutions
+[*.slnx]
+indent_size = 2
+
+# YAML
+[*.yml]
+indent_size = 2
