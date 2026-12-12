@@ -195,10 +195,20 @@ namespace KeePassNatMsg.Protocol
 
         private Response GeneratePassword(Request req)
         {
-            var resp = req.GetResponse();
-            var msg = resp.Message;
-            msg.Add("entries", new JArray(_ext.GeneratePassword()));
-            return resp;
+            if (req.TryDecrypt())
+            {
+                var pwData = _ext.GeneratePassword();
+                if (pwData == null)
+                {
+                    return new ErrorResponse(req, ErrorType.CannotDecryptMessage);
+                }
+
+                var resp = req.GetResponse();
+                var msg = resp.Message;
+                msg.Add("password", pwData["password"]);
+                return resp;
+            }
+            return new ErrorResponse(req, ErrorType.CannotDecryptMessage);
         }
 
         private Response LockDatabase(Request req)

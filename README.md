@@ -1,5 +1,12 @@
 [![Main workflow](https://github.com/smorks/keepassnatmsg/actions/workflows/workflow.yml/badge.svg)](https://github.com/smorks/keepassnatmsg/actions/workflows/workflow.yml)
 
+> **Fork Notice:** This is a fork of [smorks/keepassnatmsg](https://github.com/smorks/keepassnatmsg) with a fix for **KeePassXC-Browser 1.10+ password generation**:
+> * Properly decrypts incoming `generate-password` requests (`req.TryDecrypt()`) so `clientID`, `nonce`, and `requestID` are initialized before encrypting the response.
+> * Opens KeePass 2's native Password Generator dialog (`PwGeneratorForm`) in the foreground when triggered from the browser and returns the generated password string in the format expected by `KeePassXC-Browser 1.10.4.1+`.
+> * **Building from source (Windows):** Place `KeePass.exe` in `build\KeePass.exe` and run `C:\Windows\Microsoft.NET\Framework\v4.0.30319\MSBuild.exe "KeePassNatMsg\KeePassNatMsg.csproj" /p:Configuration=Release`. Copy `KeePassNatMsg.dll`, `Newtonsoft.Json.dll`, and `Mono.Posix.dll` from `KeePassNatMsg\bin\Release\` into your KeePass `Plugins` folder.
+
+---
+
 # *** KeePassNatMsg is in maintenance only mode ***
 
 I don't personally use this plugin anymore, therefore it is currently in maintenance mode, which means I will fix critical bugs, and will still accept PR's. I'm also open to passing this project on to a new maintainer, see the [relevant discussion topic](https://github.com/smorks/keepassnatmsg/discussions/104).
